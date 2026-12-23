@@ -78,13 +78,21 @@ async function openverse(q) {
   return ((await r.json()).results || []).map((x, i) => ({ from: 'openverse', title: x.title || '', name: x.url || '', src: x.thumbnail, w: x.width || 0, h: x.height || 0, index: i, page: x.foreign_landing_url || '', by: x.creator || '', license: `CC ${String(x.license || '').toUpperCase()} ${x.license_version || ''}`.trim() }));
 }
 
-const load = (c, min = 400) => new Promise((ok) => {
-  const img = new Image(); if (!c.src.startsWith('blob:')) img.crossOrigin = 'anonymous'; img.decoding = 'async';
+const load1 = (c, min, open = true) => new Promise((ok) => {
+  const img = new Image(); if (open && !c.src.startsWith('blob:')) img.crossOrigin = 'anonymous'; img.decoding = 'async';
   const t = setTimeout(() => ok(null), 9000);
   img.onload = () => { clearTimeout(t); ok(img.naturalWidth >= min ? img : null); };
   img.onerror = () => { clearTimeout(t); ok(null); };
   img.src = c.src;
 });
+// The two Wikimedia image hosts serve the same files, so one stands in for the other. Last resort: show the picture even
+// if its host does not allow it to be copied (it then cannot be part of a saved board, but it still appears).
+async function load(c, min = 400) {
+  const img = await load1(c, min); if (img || !/^https:/.test(c.src)) return img;
+  const twin = c.src.replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/');
+  if (twin !== c.src) { const i2 = await load1({ src: twin }, min); if (i2) { c.src = twin; return i2; } }
+  return load1(c, min, false);
+}
 
 /** The search ladder for a spoken subject: English first for Hindi/Hinglish words, then the words as spoken. */
 export function ladder(queries, lang) {
