@@ -65,6 +65,10 @@ async function commons(q) {
   const j = await api('commons.wikimedia.org', { generator: 'search', gsrnamespace: 6, gsrsearch: `${q} filetype:bitmap`, gsrlimit: 14, prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'Artist|LicenseShortName', iiurlwidth: 1280 });
   return Object.values(j.query?.pages || {}).filter((p) => p.imageinfo?.[0]?.thumburl && p.imageinfo[0].mime === 'image/jpeg').map((p) => { const ii = p.imageinfo[0]; return { from: 'commons', title: p.title.replace(/^File:|\.\w+$/g, '').replace(/[_-]+/g, ' '), name: p.title, src: ii.thumburl, w: ii.thumbwidth, h: ii.thumbheight, index: p.index, page: ii.descriptionurl, by: plain(ii.extmetadata?.Artist?.value), license: ii.extmetadata?.LicenseShortName?.value || '' }; });
 }
+// Wikipedia's search does not say who took the photo; Commons does
+async function credit(c) {
+  try { const j = await api('commons.wikimedia.org', { titles: `File:${c.name}`, prop: 'imageinfo', iiprop: 'extmetadata', iiextmetadatafilter: 'Artist|LicenseShortName' }, 1), m = Object.values(j.query?.pages || {})[0]?.imageinfo?.[0]?.extmetadata; c.by = plain(m?.Artist?.value); c.license = m?.LicenseShortName?.value || ''; } catch {}
+}
 const rank = (list, q) => list.map((c) => ({ ...c, score: score(c, q) })).filter((c) => c.score >= 2).sort((x, y) => y.score - x.score);
 async function search(q, lang) {
   const [a, b] = await Promise.allSettled([wiki(q, lang), commons(q)]);
@@ -117,6 +121,7 @@ export function findPhoto(queries, lang = 'en') {
       let cands = []; try { cands = await search(q, lg); } catch {}
       for (let i = 0; i < Math.min(3, cands.length); i++) {
         const c = cands[i], img = await load(c);
+        if (img && c.from === 'wiki' && c.name) await Promise.race([credit(c), new Promise((ok) => setTimeout(ok, 1200))]);
         if (img) { stats.web++; stats.last = { q, from: c.from, ms: Math.round(performance.now() - t0), title: c.title }; return { src: c.src, img, label: queries[0], title: c.title, page: c.page, by: c.by || '', license: c.license || '', from: c.from, w: img.naturalWidth, h: img.naturalHeight, cands: cands.slice(i + 1) }; }
       }
     }

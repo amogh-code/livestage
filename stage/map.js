@@ -210,7 +210,7 @@ export function layout() {
 
 /* ---------- the camera ---------- */
 const WIDE = 0.54;            // below this zoom the whole board is too small to read from the back row, so it follows the speaker
-const readable = () => (document.body.classList.contains('intro') ? 0.42 : WIDE);
+const readable = () => (document.body.classList.contains('intro') ? (innerWidth < 900 ? 0.42 : 0.2) : WIDE);
 let region = () => ({ x: 0, y: 0, w: innerWidth, h: innerHeight });
 export function setRegion(fn) { region = fn; }
 export const boardBox = () => allBox;
