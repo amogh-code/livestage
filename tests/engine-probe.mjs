@@ -1,0 +1,10 @@
+import { Engine } from '../stage/engine.js';
+import { parseCommand } from '../stage/commands.js';
+let T = 1e6; const e = new Engine({ now: () => T });
+const dump = () => e.scene.moments.map((m) => `  [${m.kind}] ${m.head}${m.stat ? ` {${m.stat.value}|${m.stat.label}}` : ''}${m.fix ? ` (was: ${m.fix.was})` : ''}${m.stat?.fix ? ` (was: ${m.stat.fix.was})` : ''}${(m.leaves || []).map((l) => `\n      - ${l.text}${l.fix ? ` (struck "${l.fix.old}" -> "${l.fix.neu}")` : ''}`).join('')}`).join('\n');
+const say = (t, gap = 4000) => { T += gap; const r = e.final(t); console.log(`> ${t}\n    => ${JSON.stringify(r)}`); };
+const talk = process.argv[2] || 'a';
+const A = ["Hi everyone I'm Priya and we're building KisanLink","farmers in India lose 40% of their produce after harvest because there is no cold storage near the farm","sorry 30%","so we built a network of solar powered micro cold rooms","no I meant solar powered mini cold rooms","a farmer books a slot on WhatsApp","actually the farmers love it","pull up a picture of a cold storage","no not that","can you make the picture bigger","we have 120 cold rooms across 3 states and we're growing 30% month on month","now let's talk about pricing","we charge 2 rupees per crate per day","I did not mean per crate I meant per kilo","it's a red sauce pasta","nahi mera matlab white sauce pasta tha","Dynamic pricing is the future","next founder is Rahul","hello I am Rahul and this is about my dad","he looks exactly like me","he has this secret recipe","it's a red sauce pasta","I want the picture of red sauce pasta","okay","thank you so much"];
+for (const l of A) say(l);
+console.log(e.scenes.map((s, i) => { e.si = i; return `SCENE ${s.n} ${s.name}/${s.project}\n${dump()}`; }).join('\n'));
+console.log(e.log.filter((x) => /photo|repair|reject|layout|command/.test(x.type)).map((x) => x.type + ' ' + (x.subject || x.fix?.old || x.op || x.type)).join(' | '));

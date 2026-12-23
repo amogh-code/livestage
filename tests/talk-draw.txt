@@ -1,0 +1,5 @@
+Hi everyone I'm Priya and we're building KisanLink
+we rent equipment to small farmers
+draw a tractor
+#wait 3500
+#shot d1

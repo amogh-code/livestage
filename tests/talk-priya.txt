@@ -1,0 +1,24 @@
+Hi everyone I'm Priya and we're building KisanLink
+farmers in India lose 40% of their produce after harvest because there is no cold storage near the farm
+#shot a1
+so we built a network of solar powered micro cold rooms
+no I meant solar powered mini cold rooms
+a farmer books a slot on WhatsApp
+they drop the crates and get paid when the buyer picks up
+#shot a2
+pull up a picture of a cold storage
+#wait 5000
+#shot a3
+we have 120 cold rooms across 3 states and we're growing 30% month on month
+now let's talk about pricing
+we charge 2 rupees per crate per day
+sorry 3 rupees
+#shot a4
+the second thing is distribution
+we partner with farmer producer organisations
+my dad always said never trust a middleman
+our competitors are large warehouses far from the farm
+we raised 2 million dollars last year
+#shot a5
+#eval LS.engine.setMode("story")
+#shot a6

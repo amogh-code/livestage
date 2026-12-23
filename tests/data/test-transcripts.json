@@ -1,0 +1,1043 @@
+[
+  {
+    "id": 1,
+    "language": "english",
+    "transcript": "My sister runs a bakery. At seven every evening she actually counts the buns and guesses how many will sell before closing. Our app offers nearby students a dynamic discount on whatever is left. Next slide. We started with six, no, I meant eight bakeries in Pune. Um, yesterday they sold every last bun and we earned five rupees per bag. Show the QR. Move the QR left.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "bakery",
+        "waste",
+        "discounts"
+      ],
+      "commands": [
+        {
+          "spoken": "Next slide",
+          "intent": "next"
+        },
+        {
+          "spoken": "six, no, I meant eight",
+          "intent": "correct",
+          "X": "eight",
+          "Y": "six"
+        },
+        {
+          "spoken": "Show the QR",
+          "intent": "show_qr"
+        },
+        {
+          "spoken": "Move the QR left",
+          "intent": "move_left",
+          "X": "QR"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "six",
+          "to": "eight"
+        }
+      ],
+      "must_not_appear": [
+        "dynamic",
+        "um",
+        "Next slide",
+        "six",
+        "Show the QR",
+        "Move the QR left"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "language": "english",
+    "transcript": "My father used to get up at four to see if the pump was running. Uh, pull up a picture of a soil sensor. This little box measures sole moisture and rings his phone when the field is dry. We charge by the season. The first cooperative bought fifty, no, I meant fifteen boxes and has already asked us to cover the next village.",
+    "asr_errors": [
+      {
+        "heard": "sole",
+        "intended": "soil"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "irrigation",
+        "soil sensor",
+        "farmers"
+      ],
+      "commands": [
+        {
+          "spoken": "pull up a picture of a soil sensor",
+          "intent": "show_picture",
+          "X": "soil sensor"
+        },
+        {
+          "spoken": "fifty, no, I meant fifteen",
+          "intent": "correct",
+          "X": "fifteen",
+          "Y": "fifty"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "fifty",
+          "to": "fifteen"
+        }
+      ],
+      "must_not_appear": [
+        "uh",
+        "sole",
+        "pull up a picture of a soil sensor",
+        "fifty"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "language": "english",
+    "transcript": "Parents in our building spend twenty minutes waiting downstairs every morning. Our driver taps once when the school bus leaves the previous stop. The next family gets a call in their own language. Actually, a parent asked if we could put the words “next slide” on a training card. We did. The school pays us per route and nobody has to install anything.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "school buses",
+        "parents",
+        "arrival alerts"
+      ],
+      "commands": [],
+      "corrections": [],
+      "must_not_appear": [
+        "next slide",
+        "actually"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "language": "english",
+    "transcript": "Try booking a cafe when you use a wheelchair. A listing might say accessible and still have three steps at the door. New scene. Our map has photographs of entrances and measured ramp slopes. Make the map bigger. Um, we cover Delhi, no, I meant Jaipur today. Local hotels subscribe so their guests can actually plan a full day out without calling every venue first.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "wheelchair",
+        "accessibility",
+        "map"
+      ],
+      "commands": [
+        {
+          "spoken": "New scene",
+          "intent": "new_scene"
+        },
+        {
+          "spoken": "Make the map bigger",
+          "intent": "enlarge",
+          "X": "map"
+        },
+        {
+          "spoken": "Delhi, no, I meant Jaipur",
+          "intent": "correct",
+          "X": "Jaipur",
+          "Y": "Delhi"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "Delhi",
+          "to": "Jaipur"
+        }
+      ],
+      "must_not_appear": [
+        "um",
+        "New scene",
+        "Make the map bigger",
+        "Delhi"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "language": "english",
+    "transcript": "My uncle writes every unpaid invoice on a calendar. We turned that calendar into a payment reminder that works over you pee eye. When customers ask how to hide the QR on a printed bill, we explain the privacy setting. Previous slide. See the green line? That's money collected before Friday. We charge shops a flat monthly fee regardless of how many reminders they send.",
+    "asr_errors": [
+      {
+        "heard": "you pee eye",
+        "intended": "UPI"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "invoices",
+        "payments",
+        "shops"
+      ],
+      "commands": [
+        {
+          "spoken": "Previous slide",
+          "intent": "previous"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "you pee eye",
+        "hide the QR",
+        "Previous slide"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "language": "english",
+    "transcript": "The fish leaves the boat fresh. By the time it reaches a restaurant nobody knows how warm it got in the truck. Our reusable tag records temperature every minute. Show me a picture of a fish crate. Move the fish crate up. Uh, our dynamic pricing depends on trip length. Three distributors rent the tags and return them with the empty crates.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "cold storage",
+        "fish",
+        "temperature"
+      ],
+      "commands": [
+        {
+          "spoken": "Show me a picture of a fish crate",
+          "intent": "show_picture",
+          "X": "fish crate"
+        },
+        {
+          "spoken": "Move the fish crate up",
+          "intent": "move_up",
+          "X": "fish crate"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "uh",
+        "dynamic",
+        "Show me a picture of a fish crate",
+        "Move the fish crate up"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "language": "english",
+    "transcript": "Every mechanic here has a drawer full of spare parts that another garage needs today. We built a shared inventory across twelve garages. Actually the next founder in our cohort was our first paying customer. He found a replacement mirror in ten minutes. We take a fee only when a part changes hands. Hide the QR. Show all scenes. Garages settle up on Sundays.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "repair",
+        "spare parts",
+        "mechanics"
+      ],
+      "commands": [
+        {
+          "spoken": "Hide the QR",
+          "intent": "hide_qr"
+        },
+        {
+          "spoken": "Show all scenes",
+          "intent": "show_all_scenes"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "actually",
+        "next founder",
+        "Hide the QR",
+        "Show all scenes"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "language": "english",
+    "transcript": "A missed appointment costs our clinic an hour. Patients kept receiving reminders in English even when they booked in Marathi. Our translation service lets the receptionist record a reminder once and reuse it for every booking. We serve for tea clinics. We started in hospitals. Wait, I meant clinics, not hospitals. Hide the chart. The receptionist can still listen before anything goes out. Next founder.",
+    "asr_errors": [
+      {
+        "heard": "for tea",
+        "intended": "forty"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "translation",
+        "clinics",
+        "appointments"
+      ],
+      "commands": [
+        {
+          "spoken": "I meant clinics, not hospitals",
+          "intent": "correct",
+          "X": "clinics",
+          "Y": "hospitals"
+        },
+        {
+          "spoken": "Hide the chart",
+          "intent": "hide",
+          "X": "chart"
+        },
+        {
+          "spoken": "Next founder",
+          "intent": "next_founder"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "hospitals",
+          "to": "clinics"
+        }
+      ],
+      "must_not_appear": [
+        "wait",
+        "for tea",
+        "hospitals",
+        "Hide the chart",
+        "Next founder"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "language": "hindi",
+    "transcript": "मेरी माँ रोज़ सुबह दूध लेकर समिति के दफ़्तर जाती हैं। वहाँ उन्हें एक पर्ची मिलती है जो अक्सर खो जाती है। अब हमारी मशीन दूध तौलते ही किसान के फ़ोन पर रकम बता देती है। अगली स्लाइड। हमने चार नहीं, छह गाँवों में काम शुरू किया है। हर समिति हमें महीने का किराया देती है और किसान को अगले दिन भुगतान मिल जाता है।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "दूध",
+        "किसान",
+        "भुगतान"
+      ],
+      "commands": [
+        {
+          "spoken": "अगली स्लाइड",
+          "intent": "next"
+        },
+        {
+          "spoken": "चार नहीं, छह",
+          "intent": "correct",
+          "X": "छह",
+          "Y": "चार"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "चार",
+          "to": "छह"
+        }
+      ],
+      "must_not_appear": [
+        "अगले दिन",
+        "अगली स्लाइड",
+        "चार"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "language": "hindi",
+    "transcript": "हमारी गली में पानी रात को आता है। असल में आधी गली सिर्फ़ इसलिए जागती है कि कहीं टंकी भरकर बह न जाए। टंकी की तस्वीर दिखाओ। यह छोटा सा अलार्म पानी ऊपर पहुँचते ही बजता है। टंकी को दाएँ खिसकाओ। हमने रविवार को बीस घरों में इसे लगाया और अब पास की दो इमारतों से भी पैसे आ गए हैं।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "पानी",
+        "टंकी",
+        "अलार्म"
+      ],
+      "commands": [
+        {
+          "spoken": "टंकी की तस्वीर दिखाओ",
+          "intent": "show_picture",
+          "X": "टंकी"
+        },
+        {
+          "spoken": "टंकी को दाएँ खिसकाओ",
+          "intent": "move_right",
+          "X": "टंकी"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "असल में",
+        "टंकी बंद",
+        "टंकी की तस्वीर दिखाओ",
+        "टंकी को दाएँ खिसकाओ"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "language": "hindi",
+    "transcript": "जब बच्चा कहानी सुनते हुए पूछता है कि अगला पन्ना कब आएगा तो हमें पता चलता है कि उसे किताब पसंद आई है। अच्छा, हमारी साइकिल पर एक छोटा सा पुस्तकालय है। हर शनिवार बच्चे पुरानी किताब लौटाकर नई ले जाते हैं। खर्च मोहल्ले के दुकानदार उठाते हैं। अभी हमारे पास तीस नहीं, तेरह साइकिलें हैं। क्यूआर दिखाओ। बच्चों से हम कुछ नहीं लेते।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "किताबें",
+        "बच्चे",
+        "पुस्तकालय"
+      ],
+      "commands": [
+        {
+          "spoken": "तीस नहीं, तेरह",
+          "intent": "correct",
+          "X": "तेरह",
+          "Y": "तीस"
+        },
+        {
+          "spoken": "क्यूआर दिखाओ",
+          "intent": "show_qr"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "तीस",
+          "to": "तेरह"
+        }
+      ],
+      "must_not_appear": [
+        "अगला पन्ना",
+        "अच्छा",
+        "तीस",
+        "क्यूआर दिखाओ"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "language": "hindi",
+    "transcript": "बनारस में मेरी मौसी एक सारी बनाने में आठ दिन लगाती हैं। दुकान पर वही साड़ी किस दाम पर बिकती है उन्हें कभी पता नहीं चलता। नया दृश्य बनाओ। अब बुनकर सीधे खरीदार को अपना काम दिखाते हैं। अरे, चित्र बड़ा करो। हर बिक्री पर हमें छोटा सा हिस्सा मिलता है और बाकी रकम सीधे बुनकर के खाते में जाती है।",
+    "asr_errors": [
+      {
+        "heard": "सारी",
+        "intended": "साड़ी"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "बुनकर",
+        "साड़ी",
+        "बिक्री"
+      ],
+      "commands": [
+        {
+          "spoken": "नया दृश्य बनाओ",
+          "intent": "new_scene"
+        },
+        {
+          "spoken": "चित्र बड़ा करो",
+          "intent": "enlarge",
+          "X": "चित्र"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "अरे",
+        "सारी",
+        "नया दृश्य बनाओ",
+        "चित्र बड़ा करो"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "language": "hindi",
+    "transcript": "दरअसल हमारे यहाँ बस में चढ़ते ही कोई न कोई बोलता है पीछे जाओ। उस शोर में टिकट लेना बहुत मुश्किल होता है। हमने बस अड्डे पर एक मशीन लगाई है जहाँ यात्री पहले ही टिकट ले सकता है। पिछली स्लाइड दिखाओ। इस नीली रेखा को देखिए। पहले बस दस मिनट खड़ी रहती थी और अब सिर्फ़ तीन मिनट में निकल जाती है।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "बस",
+        "यात्री",
+        "टिकट"
+      ],
+      "commands": [
+        {
+          "spoken": "पिछली स्लाइड दिखाओ",
+          "intent": "previous"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "पीछे जाओ",
+        "दरअसल",
+        "पिछली स्लाइड दिखाओ"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "language": "hindi",
+    "transcript": "तो हमारी रसोई का गीला कचरा अब बाहर नहीं जाता। हम हर इमारत के नीचे दो डिब्बे रखते हैं और हर सुबह उनका वज़न लिखते हैं। डिब्बे की फोटो दिखाओ। एक महीने बाद उसी कचरे से बनी खाद बगीचे में जाती है। क्यूआर छिपाओ। अगले महीने से आठ नहीं, नौ इमारतें इस सेवा के लिए हमें पैसे देंगी। खाद की पहली खेप तैयार है।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "कचरा",
+        "खाद",
+        "बगीचा"
+      ],
+      "commands": [
+        {
+          "spoken": "डिब्बे की फोटो दिखाओ",
+          "intent": "show_picture",
+          "X": "डिब्बा"
+        },
+        {
+          "spoken": "क्यूआर छिपाओ",
+          "intent": "hide_qr"
+        },
+        {
+          "spoken": "आठ नहीं, नौ",
+          "intent": "correct",
+          "X": "नौ",
+          "Y": "आठ"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "आठ",
+          "to": "नौ"
+        }
+      ],
+      "must_not_appear": [
+        "तो",
+        "अगले महीने",
+        "डिब्बे की फोटो दिखाओ",
+        "क्यूआर छिपाओ",
+        "आठ"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "language": "hindi",
+    "transcript": "जी, एक दुकानदार ने पूछा कि क्या हमारे ऐप में दवाई छिपाओ जैसा कोई बटन है। हमने पूछा क्यों। पता चला कि जिस दवाई का भंडार खत्म हो गया है उसके लिए भी लोग फ़ोन कर रहे हैं। अब आखिरी पत्ता बिकते ही दुकान का नाम सूची से हट जाता है। ग्राहक को पास की दूसरी दुकान दिखती है। दुकानदार सालाना शुल्क देते हैं।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "दवाई",
+        "दुकान",
+        "भंडार"
+      ],
+      "commands": [],
+      "corrections": [],
+      "must_not_appear": [
+        "जी",
+        "दवाई छिपाओ"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "language": "hinglish",
+    "transcript": "Yaar office mein roz ek hi sawaal hota hai ki lunch mein kya hai. Humne aas paas ki aunties ko ek simple order list di hai. Subah dus baje tak unko exact count mil jaata hai. Agli slide. Actually hum pachaas nahi, pandra tiffin se shuru hue the. Aaj poori building ka lunch teen kitchens se aata hai. QR dikhao.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "tiffin",
+        "office",
+        "lunch"
+      ],
+      "commands": [
+        {
+          "spoken": "Agli slide",
+          "intent": "next"
+        },
+        {
+          "spoken": "pachaas nahi, pandra",
+          "intent": "correct",
+          "X": "pandra",
+          "Y": "pachaas"
+        },
+        {
+          "spoken": "QR dikhao",
+          "intent": "show_qr"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "pachaas",
+          "to": "pandra"
+        }
+      ],
+      "must_not_appear": [
+        "yaar",
+        "actually",
+        "Agli slide",
+        "pachaas",
+        "QR dikhao"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "language": "hinglish",
+    "transcript": "Bhai market mein bike park karne ke liye teen round lagte hain. Matlab dukaan tak pahunchne se pehle hi customer thak jaata hai. Hum shop owners ke khaali spots ko ghante ke hisaab se rent pe dete hain. Map ko left karo. Rate dynamic hai lekin booking ke baad change nahi hota. Abhi hum sirf Indore ke do markets mein live hain.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "parking",
+        "shops",
+        "bike"
+      ],
+      "commands": [
+        {
+          "spoken": "Map ko left karo",
+          "intent": "move_left",
+          "X": "map"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "dynamic",
+        "matlab",
+        "Map ko left karo"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "language": "hinglish",
+    "transcript": "Shaadi ke time pe tailor ko har baar puraana register kholna padta hai. Humne har customer ke measurements ek digital card pe daal diye. Naya scene kholo. Achha card bada karo. Ab agar kisi ko wahi fitting chahiye toh bas card scan hota hai. Hum Surat nahi, Lucknow ke tailors ko monthly plan bech rahe hain aur pehla hafta free rakhte hain.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "tailors",
+        "measurements",
+        "weddings"
+      ],
+      "commands": [
+        {
+          "spoken": "Naya scene kholo",
+          "intent": "new_scene"
+        },
+        {
+          "spoken": "card bada karo",
+          "intent": "enlarge",
+          "X": "card"
+        },
+        {
+          "spoken": "Surat nahi, Lucknow",
+          "intent": "correct",
+          "X": "Lucknow",
+          "Y": "Surat"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "Surat",
+          "to": "Lucknow"
+        }
+      ],
+      "must_not_appear": [
+        "achha",
+        "Naya scene kholo",
+        "card bada karo",
+        "Surat"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "language": "hinglish",
+    "transcript": "Mera deposit teen mahine tak atka tha kyunki owner bol rahe the ki wall pe pehle scratch nahi tha. Actually hum move in ke din photos lete hain aur dono log sign karte hain. Training video mein jab narrator bolta hai next slide toh tenant ko doosri photo dikhti hai. Hum har signed report ke liye owner se ek baar fee lete hain.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "rent",
+        "deposit",
+        "tenants"
+      ],
+      "commands": [],
+      "corrections": [],
+      "must_not_appear": [
+        "next slide",
+        "actually"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "language": "hinglish",
+    "transcript": "Umm mere papa school ke liye auto chalate hain. Subah koi bachcha absent ho toh unko aksar ghar pahunch ke pata chalta hai. Humne parents ko missed call ka option diya hai. Ek call se root update ho jaata hai. Route neeche karo. QR code hatao. Ab papa roz aadha ghanta bacha lete hain aur school humein monthly pay karta hai.",
+    "asr_errors": [
+      {
+        "heard": "root",
+        "intended": "route"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "rickshaw",
+        "school",
+        "route"
+      ],
+      "commands": [
+        {
+          "spoken": "Route neeche karo",
+          "intent": "move_down",
+          "X": "route"
+        },
+        {
+          "spoken": "QR code hatao",
+          "intent": "hide_qr"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "umm",
+        "root",
+        "Route neeche karo",
+        "QR code hatao"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "language": "hinglish",
+    "transcript": "Hum mandi se fruit laate hain aur nearby hostels ko direct deliver karte hain. Pehle har order ke saath cardboard ka box jaata tha. Ab reusable crate jaati hai jo agle din wapas aati hai. Crate ki photo dikhao. Crate ko right karo. Bas ek chhota sa deposit lete hain. Last week se do nahi, teen hostels ne daily order dena shuru kiya hai.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "fruit",
+        "delivery",
+        "crates"
+      ],
+      "commands": [
+        {
+          "spoken": "Crate ki photo dikhao",
+          "intent": "show_picture",
+          "X": "crate"
+        },
+        {
+          "spoken": "Crate ko right karo",
+          "intent": "move_right",
+          "X": "crate"
+        },
+        {
+          "spoken": "do nahi, teen",
+          "intent": "correct",
+          "X": "teen",
+          "Y": "do"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "do",
+          "to": "teen"
+        }
+      ],
+      "must_not_appear": [
+        "bas",
+        "agle din",
+        "Crate ki photo dikhao",
+        "Crate ko right karo",
+        "do"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "language": "hinglish",
+    "transcript": "Actually humare batch ka next founder bhi ek workshop mein apprentice tha. Usko pehli job milne mein chhe mahine lag gaye kyunki resume mein experience nahi tha. Hum students ka kaam video pe record karte hain aur local garages ko bhejte hain. Saare scenes dikhao. Garage jab kisi ko hire karta hai tab humein payment milti hai. Student ke liye ye free hai.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "jobs",
+        "apprentices",
+        "workshop"
+      ],
+      "commands": [
+        {
+          "spoken": "Saare scenes dikhao",
+          "intent": "show_all_scenes"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "actually",
+        "next founder",
+        "Saare scenes dikhao"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "language": "mixed",
+    "transcript": "मेरे पापा की workshop में जब एक भी loom रुकता है तो पूरी delivery late हो जाती है। Actually the spare part is usually somewhere in the same lane. हमने हर mechanic की list एक जगह रख दी है। Show a photo of a loom. Loom ko upar karo. We charge only for completed repairs and the first ten, no, I meant twelve weavers have already renewed.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "looms",
+        "repairs",
+        "weavers"
+      ],
+      "commands": [
+        {
+          "spoken": "Show a photo of a loom",
+          "intent": "show_picture",
+          "X": "loom"
+        },
+        {
+          "spoken": "Loom ko upar karo",
+          "intent": "move_up",
+          "X": "loom"
+        },
+        {
+          "spoken": "ten, no, I meant twelve",
+          "intent": "correct",
+          "X": "twelve",
+          "Y": "ten"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "ten",
+          "to": "twelve"
+        }
+      ],
+      "must_not_appear": [
+        "actually",
+        "Show a photo of a loom",
+        "Loom ko upar karo",
+        "ten"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "language": "mixed",
+    "transcript": "ट्रेन के रुकने से पहले ही लोग पूछते हैं कि चाह मिलेगी क्या। Our service takes orders from passengers before they reach the station. अच्छा, क्यूआर कोड दिखाओ। Scan this and pick your coach number. दुकानदार को सीधे पता चल जाता है कि किस डिब्बे के सामने जाना है। We keep two rupees per cup and the vendor gets paid the same day.",
+    "asr_errors": [
+      {
+        "heard": "चाह",
+        "intended": "चाय"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "railway",
+        "tea",
+        "preorders"
+      ],
+      "commands": [
+        {
+          "spoken": "क्यूआर कोड दिखाओ",
+          "intent": "show_qr"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "चाह",
+        "अच्छा",
+        "क्यूआर कोड दिखाओ"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "language": "mixed",
+    "transcript": "हमारी society में पानी का bill अचानक double हो गया। The plumber found a leak but only after digging up half the garden. अब हर floor का अपना meter है। Next slide. This is a dynamic graph of overnight flow. Graph ko hide kar do. Actually we sell the hardware at cost और हर महीने monitoring के पैसे लेते हैं।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "water",
+        "leaks",
+        "buildings"
+      ],
+      "commands": [
+        {
+          "spoken": "Next slide",
+          "intent": "next"
+        },
+        {
+          "spoken": "Graph ko hide kar do",
+          "intent": "hide",
+          "X": "graph"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "dynamic",
+        "actually",
+        "Next slide",
+        "Graph ko hide kar do"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "language": "mixed",
+    "transcript": "Imagine trying to explain a lost debit card with gestures. हमारे bank में एक customer को बस इसी काम में पूरा दिन लग गया। We connect the branch to a sign language interpreter over video. मतलब अगर customer कहता है previous slide तो interpreter वही शब्द दोहराता है। Our pilot covers nine, no, I meant five branches and the bank pays by the minute.",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "sign language",
+        "bank",
+        "video"
+      ],
+      "commands": [
+        {
+          "spoken": "nine, no, I meant five",
+          "intent": "correct",
+          "X": "five",
+          "Y": "nine"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "nine",
+          "to": "five"
+        }
+      ],
+      "must_not_appear": [
+        "previous slide",
+        "मतलब",
+        "nine"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "language": "mixed",
+    "transcript": "गाँव में बिजली जाते ही दुकान का payment system भी बंद हो जाता है। Our सोलह kit keeps a phone and a small light running through the evening. Uh, battery ki image dikhao. Make battery bigger. दुकानदार इसे किराए पर लेते हैं और खराब होने पर हम उसी दिन बदल देते हैं। The first batch sold out in a week.",
+    "asr_errors": [
+      {
+        "heard": "सोलह",
+        "intended": "solar"
+      }
+    ],
+    "expected": {
+      "topics": [
+        "solar",
+        "battery",
+        "shops"
+      ],
+      "commands": [
+        {
+          "spoken": "battery ki image dikhao",
+          "intent": "show_picture",
+          "X": "battery"
+        },
+        {
+          "spoken": "Make battery bigger",
+          "intent": "enlarge",
+          "X": "battery"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "uh",
+        "सोलह",
+        "battery ki image dikhao",
+        "Make battery bigger"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "language": "mixed",
+    "transcript": "Actually cricket practice के लिए बच्चे सुबह पाँच बजे पहुँच जाते हैं और कई बार ground बंद मिलता है। We give coaches a shared calendar with a simple rain check. पिछली स्लाइड। ये देखिए, the red blocks are cancelled sessions. Move the calendar down. Next season हम बीस, no, I meant बत्तीस schools के साथ शुरू करेंगे और हर school एक fixed fee देगा।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "sports",
+        "coaches",
+        "grounds"
+      ],
+      "commands": [
+        {
+          "spoken": "पिछली स्लाइड",
+          "intent": "previous"
+        },
+        {
+          "spoken": "Move the calendar down",
+          "intent": "move_down",
+          "X": "calendar"
+        },
+        {
+          "spoken": "बीस, no, I meant बत्तीस",
+          "intent": "correct",
+          "X": "बत्तीस",
+          "Y": "बीस"
+        }
+      ],
+      "corrections": [
+        {
+          "from": "बीस",
+          "to": "बत्तीस"
+        }
+      ],
+      "must_not_appear": [
+        "actually",
+        "next season",
+        "पिछली स्लाइड",
+        "Move the calendar down",
+        "बीस"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "language": "mixed",
+    "transcript": "उम्, जब मौसम का message आता है तो मेरे दादा कहते हैं कि पढ़कर सुनाओ और आगे बढ़ो। So we built a voice line that farmers can call from any phone. New scene. पहले अपनी भाषा चुनिए और फिर अपना गाँव बताइए। The forecast plays in under a minute. QR visible karo. Move QR right. अभी हमारी पूरी लागत स्थानीय सहकारी समिति उठाती है।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "farmers",
+        "weather",
+        "voice alerts"
+      ],
+      "commands": [
+        {
+          "spoken": "New scene",
+          "intent": "new_scene"
+        },
+        {
+          "spoken": "QR visible karo",
+          "intent": "show_qr"
+        },
+        {
+          "spoken": "Move QR right",
+          "intent": "move_right",
+          "X": "QR"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "उम्",
+        "आगे बढ़ो",
+        "New scene",
+        "QR visible karo",
+        "Move QR right"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "language": "mixed",
+    "transcript": "हमारे theatre में front row खाली रहती थी even when the website said sold out. Actually people were booking free passes and forgetting to cancel. अब show से एक घंटा पहले हम attendance confirm करते हैं। Show all scenes. The next show already has a waiting list. खाली seat भरने पर ही हमें commission मिलता है। QR hide karo. अगले संस्थापक को बुलाओ।",
+    "asr_errors": [],
+    "expected": {
+      "topics": [
+        "tickets",
+        "theatre",
+        "audience"
+      ],
+      "commands": [
+        {
+          "spoken": "Show all scenes",
+          "intent": "show_all_scenes"
+        },
+        {
+          "spoken": "QR hide karo",
+          "intent": "hide_qr"
+        },
+        {
+          "spoken": "अगले संस्थापक को बुलाओ",
+          "intent": "next_founder"
+        }
+      ],
+      "corrections": [],
+      "must_not_appear": [
+        "actually",
+        "next show",
+        "Show all scenes",
+        "QR hide karo",
+        "अगले संस्थापक को बुलाओ"
+      ]
+    }
+  }
+]

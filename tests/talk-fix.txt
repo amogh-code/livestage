@@ -1,0 +1,11 @@
+Hi everyone I'm Asha and we're building BunBox
+my sister runs a bakery in Pune
+we started with six no I meant eight bakeries in Pune
+every evening she counts the buns and guesses how many will sell
+we have 15 users
+no I meant 50 users
+#shot c1
+hum Surat nahi, Lucknow ke tailors ko monthly plan bech rahe hain
+I want a picture of a bakery
+#wait 6000
+#shot c2

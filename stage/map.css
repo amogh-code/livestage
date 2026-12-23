@@ -1,0 +1,106 @@
+/* map.css: everything drawn on the board. Also inlined into saved pictures, so it holds no page chrome. */
+:root { --board: #1c3a32; --panel: #17322b; --ink: #f3f0e6; --soft: #a5bdb1; --fix: #ff8f7d;
+  --c1: #ffd45e; --c2: #8fd3ff; --c3: #ff9fb6; --c4: #ffb06b; --c5: #cdb9ff; --c6: #b9e98a;
+  --hand: 'Kalam', 'Chalkboard SE', 'Noto Sans Devanagari', cursive; --sans: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; }
+:root[data-surface="paper"] { --board: #f7f3ea; --panel: #ece6d8; --ink: #1f1d1a; --soft: #77715f; --fix: #d6342b;
+  --c1: #e4572e; --c2: #2b6fd6; --c3: #1b9e6b; --c4: #b87f00; --c5: #c2378a; --c6: #3d5a80; }
+* { box-sizing: border-box; }
+#view { position: fixed; inset: 0; overflow: hidden; }
+#world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+#edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#edges path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.3, .1, .2, 1), opacity .5s; }
+#edges g.on path { stroke-dashoffset: 0; }
+#edges path.b { opacity: .5; transition-delay: .08s; }
+#edges circle { fill: currentColor; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.9, .4, 1) .45s, opacity .5s; }
+#edges g.on circle { transform: scale(1); }
+#edges g.dim { opacity: .3; } #edges g { transition: opacity .6s; }
+#edges g.ghost path { stroke-dasharray: .03 .03; stroke-dashoffset: 0; opacity: .5; } #edges g.ghost circle { opacity: .5; }
+#edges g.out { opacity: 0; }
+
+.moving .n { will-change: transform; }
+.n { position: absolute; left: 0; top: 0; width: max-content; font-family: var(--hand); color: var(--ink); transition: opacity .6s; --c: var(--ink); }
+.n.dim { opacity: .4; } .n.out { opacity: 0; }
+.n .in { animation: pop .5s cubic-bezier(.3, 1.5, .4, 1) both; transform-origin: var(--ox, 0%) 100%; position: relative; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.n .tx { animation: write .7s cubic-bezier(.3, .1, .3, 1) .12s both; text-wrap: balance; }
+@keyframes write { from { clip-path: inset(-40% 100% -40% -5%); } to { clip-path: inset(-120% -30% -40% -5%); } }
+.hd { position: absolute; overflow: visible; pointer-events: none; color: var(--c); animation: wipe .55s ease-out .3s both; }
+.hd path { fill: none; stroke: currentColor; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hd path.b { opacity: .45; stroke-width: 2px; }
+@keyframes wipe { from { clip-path: inset(-50% 105% -50% -5%); } to { clip-path: inset(-50% -5% -50% -5%); } }
+
+.n.root .in { padding: 26px 54px 22px; text-align: center; transform-origin: 50% 50%; }
+.n.root .tx { font-size: 50px; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+.n.root .sb { font-size: 26px; color: var(--soft); margin-top: 2px; white-space: nowrap; }
+.n.root .hd { inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.n.root.empty .tx { color: var(--soft); font-weight: 400; font-size: 34px; }
+
+.n.topic .in { padding: 0 6px 12px; max-width: 460px; }
+.n.topic .tx { font-size: 38px; font-weight: 700; line-height: 1.12; }
+.n.leaf .in, .n.ghost .in, .n.quote .in { padding: 0 4px 9px; max-width: 400px; }
+.n.leaf .tx, .n.ghost .tx { font-size: 27px; line-height: 1.15; font-weight: 400; }
+.n.ghost { color: var(--soft); } .n.ghost .tx { animation: none; }
+.n.quote .tx { font-size: 30px; line-height: 1.18; font-style: italic; }
+.n.quote .by { font-size: 22px; color: var(--soft); }
+.n .hd.under { left: 0; right: 0; bottom: 0; width: 100%; height: 12px; }
+.n.leaf .hd.under path, .n.ghost .hd.under path, .n.quote .hd.under path { stroke-width: 2px; }
+.n.ghost .hd.under { opacity: .5; }
+.n.l .tx, .n.l .by, .n.l.stat .lb, .n.l.stat .ld { text-align: right; }
+.n .kick { font-size: 22px; line-height: 1.2; color: var(--c); }
+
+.n.stat .in { display: flex; align-items: center; gap: 18px; }
+.n.stat.l .in { flex-direction: row-reverse; }
+.n.stat .val { position: relative; font-size: 62px; font-weight: 700; line-height: 1; color: var(--c); padding: 20px 28px 14px; white-space: nowrap; }
+.n.stat .val .hd.loop { inset: 0; width: 100%; height: 100%; }
+.n.stat .lb { font-size: 28px; line-height: 1.15; max-width: 270px; }
+.n.stat .ld { font-size: 28px; line-height: 1.1; margin: 0 8px 2px; white-space: nowrap; }
+.n.stat .num { flex: none; }
+.n.stat .val { width: max-content; } .n.l.stat .val { margin-left: auto; }
+.n.stat.big .val { font-size: 84px; }
+
+.n.pic .in { width: var(--pw, 420px); transform-origin: 50% 50%; }
+.n.pic .media { position: relative; width: 100%; aspect-ratio: var(--ar, 1.5); overflow: hidden; background: var(--panel); }
+.n.pic .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.n.pic .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.n.pic .hd.frame { inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px - 40px); color: var(--ink); }
+.n.pic .cap { height: 40px; padding-top: 6px; display: flex; align-items: baseline; gap: 14px; font-size: 24px; line-height: 34px; white-space: nowrap; }
+.n.pic .cap small { flex: 0 1 auto; min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; font: 400 13px var(--sans); color: var(--soft); }
+
+/* a spoken correction: the old word is struck by hand, the new one written just above it */
+.tx:has(.fx), .lb:has(.fx) { line-height: 1.85 !important; }
+.fx { position: relative; display: inline-block; white-space: nowrap; line-height: 1; vertical-align: baseline; }
+.fx .old { position: relative; color: var(--soft); display: inline-block; }
+.fx .old .hd { left: 0; top: 0; width: 100%; height: 100%; color: var(--fix); animation: none; }
+.fx .neu { position: absolute; left: -.05em; bottom: 1.02em; white-space: nowrap; color: var(--fix); font-weight: 700; transform: rotate(-2.5deg); transform-origin: 0 100%; font-size: .94em; line-height: 1; }
+.fx.fresh .old .hd { animation: wipe .4s ease-out .15s both; }
+.fx.fresh .neu { animation: write .5s ease-out .55s both; }
+.val .fx .neu { font-size: .6em; bottom: 1.62em; }
+.val:has(.fx) { padding-top: 50px; }
+
+.pie { width: 92px; height: 92px; flex: none; overflow: visible; color: var(--c); animation: pop .5s cubic-bezier(.3, 1.5, .4, 1) .25s both; }
+.pie path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pie .ht { stroke-width: 2.2; opacity: .8; } .pie .ring { stroke: var(--ink); stroke-width: 2.4; opacity: .85; }
+
+.n.art .in { width: 170px; height: 170px; transform-origin: 50% 50%; } .n.art svg { overflow: visible; display: block; }
+
+/* explanations that draw themselves: a chain of numbered dots, or two bars to scale */
+.chain { display: flex; flex-direction: column; gap: 22px; max-width: 430px; }
+.chain .st { position: relative; display: flex; align-items: center; gap: 16px; animation: pop .5s cubic-bezier(.3, 1.5, .4, 1) both; animation-delay: calc(var(--i) * .28s); transform-origin: 26px 50%; }
+.chain .mk { position: relative; flex: none; min-width: 52px; height: 52px; padding: 4px 12px 0; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: var(--c); }
+.chain .mk .hd { inset: 0; width: 100%; height: 100%; animation: none; }
+.chain .lb { font-size: 27px; line-height: 1.15; }
+.chain .link { position: absolute; left: 16px; bottom: calc(100% - 2px); width: 20px; height: 26px; overflow: visible; color: var(--c); }
+.chain.wide .link { left: 30px; }
+.n.l .chain .st { flex-direction: row-reverse; text-align: right; transform-origin: calc(100% - 26px) 50%; } .n.l .chain .link { left: auto; right: 16px; } .n.l .chain.wide .link { right: 30px; }
+.chain .link path { fill: none; stroke: currentColor; stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bars { display: flex; align-items: flex-end; gap: 30px; padding-top: 6px; }
+.bars .bar { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: pop .5s cubic-bezier(.3, 1.4, .4, 1) both; animation-delay: calc(var(--i) * .35s); transform-origin: 50% 100%; }
+.bars .col { position: relative; width: 74px; background: repeating-linear-gradient(-55deg, var(--c) 0 2.4px, transparent 2.4px 9px); }
+.bars .col .hd { inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); color: var(--c); animation: none; }
+.bars .lb { font-size: 22px; white-space: nowrap; }
+.n.r .bars .fac { order: -1; margin: 0 4px 0 0; }
+.bars .fac { font-size: 60px; font-weight: 700; color: var(--c); align-self: center; margin-left: 4px; }
+
+/* diagrams ported from the Fusion build: comparison, route, structure, cause, cycle */
+.dgsvg { width: 760px; animation: pop .5s cubic-bezier(.3, 1.4, .4, 1) both; }
+.dgsvg svg { display: block; width: 100%; height: auto; overflow: visible; }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1c3a32" />
+<title>Talk notes from LiveStage</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+:root { --board: #1c3a32; --ink: #f3f0e6; --soft: #a5bdb1; --c: #ffd45e; --hand: 'Kalam', cursive; --sans: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--board); color: var(--ink); font: 400 19px/1.45 var(--sans); -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 34px 22px 120px; } h1 { font: 700 clamp(38px, 11vw, 60px)/1.02 var(--hand); margin: 0 0 8px; overflow-wrap: anywhere; } .when { color: var(--soft); margin: 0 0 30px; }
+h2 { font: 700 30px/1.15 var(--hand); color: var(--c); margin: 38px 0 8px; } h2 small { font: 400 19px var(--sans); color: var(--soft); display: block; }
+ul { list-style: none; margin: 0; padding: 0; } li { padding: 11px 0 9px; border-bottom: 1px solid rgba(165, 189, 177, .3); } li.big { font: 700 25px/1.25 var(--hand); } li.said { font: 400 23px/1.3 var(--hand); } li ul { margin: 6px 0 0 18px; } li li { border: 0; padding: 3px 0; color: var(--ink); font: 400 18px/1.4 var(--sans); }
+nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--board); border-top: 1px solid rgba(165, 189, 177, .3); }
+button, nav a { font: 600 17px var(--sans); color: var(--ink); background: none; border: 0; border-radius: 4px; padding: 11px 18px 9px; box-shadow: inset 0 0 0 2px var(--ink); text-decoration: none; cursor: pointer; } #save { background: var(--ink); color: var(--board); } :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; } [hidden] { display: none; }
+@media print { :root { --board: #fff; --ink: #000; --soft: #444; --c: #000; } nav { display: none; } }
+</style>
+</head>
+<body>
+<main id="out"><h1>Opening the notes</h1></main>
+<nav hidden><button id="save">Save as text</button><button id="send" hidden>Share</button><a href="./">Try LiveStage</a></nav>
+<script type="module">
+const out = document.querySelector('#out'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+async function unpack(s) {
+  const b = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+}
+async function show() {
+  try {
+    const [title, at, scenes] = await unpack(location.hash.slice(1)); const md = [`# ${title}`, ''];
+    document.title = `${title}: talk notes`; out.replaceChildren(el('h1', '', title), el('p', 'when', new Date(at).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })));
+    for (const [name, project, rows] of scenes) {
+      if (scenes.length > 1) { const h = el('h2', '', name); if (project) h.append(el('small', '', project)); out.append(h); md.push(`## ${name}${project ? `, ${project}` : ''}`, ''); }
+      const ul = el('ul');
+      for (const [k, t, pts] of rows) {
+        if (k === 'p') continue; const li = el('li', k === '#' ? 'big' : k === '"' ? 'said' : '', k === '"' ? `“${t}”` : t); md.push(`- ${t}`);
+        if (pts.length) { const u = el('ul'); for (const p of pts) { u.append(el('li', '', p)); md.push(`  - ${p}`); } li.append(u); } ul.append(li);
+      }
+      out.append(ul); md.push('');
+    }
+    document.querySelector('nav').hidden = false;
+    document.querySelector('#save').onclick = () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([md.join('\n')], { type: 'text/markdown' })); a.download = 'talk-notes.md'; document.body.append(a); a.click(); a.remove(); };
+    if (navigator.share) { const b = document.querySelector('#send'); b.hidden = false; b.onclick = () => navigator.share({ title, url: location.href }).catch(() => {}); }
+  } catch { out.replaceChildren(el('h1', '', 'No notes here'), el('p', '', 'This page opens from the QR code on a LiveStage board. Scan it again, or ask the speaker to show it a little longer.')); const n = document.querySelector('nav'); n.hidden = false; n.querySelector('#save').hidden = true; }
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
