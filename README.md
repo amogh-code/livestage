@@ -61,3 +61,7 @@ node tools/serve.mjs 3010 & node tests/browser.mjs   # the whole page in headles
 ## Credits
 
 Doodles from Google's [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset) dataset (CC BY 4.0) and [Lucide](https://lucide.dev) icons (ISC), drawn with [Rough.js](https://roughjs.com) (MIT). QR codes by Kazuhiko Arase's generator (MIT). Typefaces: Kalam and Mukta (SIL Open Font License). Starter photos are credited one by one in [photos/index.json](photos/index.json).
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

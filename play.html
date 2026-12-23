@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-surface="board">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>LiveStage: talk, and the board draws it</title>
+<meta name="description" content="LiveStage listens while you present and draws your talk behind you in chalk: headlines, numbers, steps, diagrams and photos. English, Hindi and Hinglish. Free, in your browser." />
+<meta property="og:title" content="LiveStage: talk, and the board draws it" />
+<meta property="og:description" content="A presentation that draws itself from your voice, in English, Hindi and Hinglish." />
+<meta property="og:image" content="https://amogh-code.github.io/livestage/preview.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="author" content="Amogh Sai Krishnan" />
+<meta name="theme-color" content="#1c3a32" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preload" href="fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts/fonts.css" />
+<link rel="stylesheet" href="stage/map.css" />
+<link rel="stylesheet" href="stage/app.css" />
+</head>
+<body class="intro">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="view" aria-live="off"><div id="world"><svg id="edges" width="1" height="1"></svg></div></div>
+<div id="tooth" aria-hidden="true"></div>
+
+<main id="intro">
+  <h1><span>Say</span> <span>your name.</span></h1>
+  <div class="go">
+    <button id="begin" class="solid" data-touch data-solid>Start talking</button>
+    <button id="watch" data-touch data-solid>Watch a demo</button>
+  </div>
+  <p id="support" class="fine">The board draws what you say. English, Hindi, or both.</p>
+  <button id="past" class="link" hidden>Open a saved talk</button>
+</main>
+
+<header id="top">
+  <button id="home" title="Back to the start">LiveStage</button><span id="who"></span>
+  <span class="sp"></span>
+  <button id="lang" title="Listening language (L)"></button>
+  <button id="surface" title="Board or paper (B)"></button>
+</header>
+
+<p id="cap" aria-live="off"></p>
+
+<form id="type" hidden autocomplete="off"><input placeholder="Type what you would say, then press Enter" aria-label="Type what you would say" enterkeyhint="send" /></form>
+
+<nav id="bar" aria-label="Controls">
+  <button id="mic" aria-pressed="false"><i></i><span>Start mic</span></button>
+  <button id="typeb" title="Type instead of speaking (/)">Type</button>
+  <button id="story" title="See everything drawn so far (up arrow)">Whole story</button>
+  <button id="keep" title="Save, share, or open a saved talk (S)">Save</button>
+  <button id="help" title="What you can say (?)">What to say</button>
+</nav>
+
+<div id="turn" hidden>
+  <now-you-know>
+    <p>No AI drew that. Plain rules did.</p>
+    <p>It follows Hindi and English in one breath.</p>
+    <p>You can give a talk without making a single slide.</p>
+  </now-you-know>
+  <div class="go"><button class="solid" data-touch>Your turn, start talking</button><button class="link" data-touch>Play it again</button></div>
+</div>
+<div id="scenes" hidden></div>
+<div id="bleed"><img alt="" /><div class="t"></div></div>
+<figure id="qr" hidden><img alt="QR code that opens these notes on a phone" /><figcaption>Scan for the notes</figcaption></figure>
+<aside id="sheet" hidden aria-label="Panel"><button class="shut link" aria-label="Close panel">Close</button><div class="in"></div></aside>
+<div id="drop" hidden>Drop photos to use them by name</div>
+<div id="toast" role="status" hidden></div>
+<noscript>LiveStage needs JavaScript to listen and draw.</noscript>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+<script type="module" src="stage/app.js"></script>
+</body>
+</html>

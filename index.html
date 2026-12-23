@@ -1,73 +1,218 @@
 <!doctype html>
-<html lang="en" data-surface="board">
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta charset="utf-8">
+<script>if(location.search||location.hash)location.replace('play.html'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LiveStage: talk, and the board draws it</title>
-<meta name="description" content="LiveStage listens while you present and draws your talk behind you in chalk: headlines, numbers, steps, diagrams and photos. English, Hindi and Hinglish. Free, in your browser." />
-<meta property="og:title" content="LiveStage: talk, and the board draws it" />
-<meta property="og:description" content="A presentation that draws itself from your voice, in English, Hindi and Hinglish." />
-<meta property="og:image" content="https://amogh-code.github.io/livestage/preview.jpg" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="author" content="Amogh Sai Krishnan" />
-<meta name="theme-color" content="#1c3a32" />
-<link rel="icon" href="icon.svg" type="image/svg+xml" />
-<link rel="preload" href="fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="fonts/fonts.css" />
-<link rel="stylesheet" href="stage/map.css" />
-<link rel="stylesheet" href="stage/app.css" />
+<meta name="description" content="Give your talk. A chalkboard behind you draws it while you speak, in English, Hindi or both.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="LiveStage"><meta property="og:description" content="Give your talk. A chalkboard behind you draws it while you speak, in English, Hindi or both."><meta property="og:url" content="https://amogh-code.github.io/livestage/"><meta property="og:image" content="https://amogh-code.github.io/livestage/shots/board.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c3a32">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Kalam;src:url(fonts/kalam-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Mukta;src:url(fonts/mukta-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Mukta;src:url(fonts/mukta-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#1c3a32;--ink:#f3f0e6;--weight:400;--bw:600;--head:Kalam,cursive;--body:Mukta,sans-serif;--hw:700;--track:-.02em;--pop:#f3f0e6;--popink:#1c3a32;--r:6px;--band:#ffd45e;--bandink:#1c3a32;--card:#16302a;--cardink:#f3f0e6;--truth:#ffd45e;--truthink:#1c3a32;--pr:8px;--br:6px;--focus:20% 50%;--focusp:0% 40%;--h1:clamp(40px,6.20vw,124px);--h1p:min(16.0vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);font:var(--weight,500) 18px/1.5 var(--body);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip}
+h1,h2,h3,.take p:first-child{font-family:var(--head);font-weight:var(--hw,700);line-height:1.02;letter-spacing:var(--track,-.02em);text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.go{display:inline-flex;align-items:center;gap:.6em;min-height:60px;padding:.5em 1.5em;background:var(--pop);color:var(--popink);font:var(--bw,700) 21px/1.1 var(--body);text-decoration:none;border-radius:var(--r,0);border:var(--edge,0);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .5s var(--amogh-spring,ease)}
+.go:active{scale:.94;transition-duration:.06s}
+.go svg{width:.8em;height:.9em;fill:currentColor;flex:none}
+
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(380px,5fr) 8fr;overflow:clip}
+.hero .words{padding:clamp(28px,5vw,80px);padding-right:clamp(24px,3vw,48px);padding-bottom:110px;align-self:center;display:grid;gap:26px;justify-items:start}
+h1{font-size:var(--h1);line-height:.92}
+.line{font-size:clamp(20px,1.75vw,27px);line-height:1.35;max-width:25em}
+.hero .view{display:block;position:relative;margin:clamp(20px,3vw,44px) 0 clamp(20px,3vw,44px);overflow:hidden;border-radius:var(--pr,0) 0 0 var(--pr,0);border:var(--frame,0);border-right:0;min-height:0}
+.hero .view img{position:absolute;inset:0;object-position:var(--focus,0 0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero .view:hover img{transform:scale(1.025)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none;font-size:16px}
+.facts li{display:flex;align-items:center;gap:.5em}
+.facts svg,.know svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+section{padding:clamp(64px,9vw,140px) clamp(20px,5vw,80px)}
+h2{font-size:clamp(36px,4.6vw,76px)}
+.idea{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,110px);align-items:center}
+.idea .text{display:grid;gap:22px}
+.idea .text p{font-size:20px;max-width:32em}
+.guess{background:var(--card);color:var(--cardink,var(--ink));padding:clamp(22px,3vw,44px);border-radius:var(--pr,0);border:var(--frame,0);display:grid;gap:22px}
+.guess h3{font-size:clamp(23px,2.1vw,33px);line-height:1.15}
+.field{position:relative}
+.field input{position:absolute;inset:-14px 0;width:100%;height:calc(100% + 28px);opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.field:has(input:focus-visible){outline:3px solid currentColor;outline-offset:8px}
+.dots{display:grid;grid-template-rows:repeat(var(--rows),1fr);grid-auto-flow:column;gap:clamp(2px,.45vw,6px);aspect-ratio:var(--ratio)}
+.dots i{display:grid;place-items:center;opacity:.2;transition:opacity .15s,color .3s,scale .4s var(--amogh-spring,ease)}
+.dots i svg,.dots i::before{width:100%;height:100%}
+.dots svg{fill:currentColor;overflow:visible}
+.dots i.me{opacity:1}
+.done .dots i.me{opacity:.45}
+.done .dots i.yes{opacity:1;color:var(--truth);scale:1.06}
+.bars{display:grid;gap:18px}
+.bars .bar{display:grid;gap:6px;font-size:16px}
+.bars b{display:block;height:clamp(34px,4vw,54px);background:currentColor;width:calc(var(--v)*1%);min-width:3px;border-radius:var(--br,0)}
+.bars .bar.mine b{opacity:.75;position:relative;transition:width .08s linear}
+.bars .bar.mine b::after{content:"";position:absolute;right:-5px;top:-7px;bottom:-7px;width:10px;border-radius:5px;background:currentColor}
+.bars .bar.real{display:none}
+.done .bars .bar.real{display:grid}
+.bars .bar.real b{background:var(--truth);animation:grow 1.1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes grow{from{width:0}}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px}
+.picks button{display:grid;justify-items:center;align-content:space-between;text-align:center;gap:12px;padding:18px 8px 14px;border:2px solid currentColor;border-radius:var(--br,0);font-weight:var(--bw,700);line-height:1.2;transition:opacity .3s,scale .5s var(--amogh-spring,ease)}
+.picks button:active{scale:.94}
+.picks svg{width:100%;max-width:92px;height:72px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.picks svg .f{fill:currentColor;stroke:none}
+.done .picks button{opacity:.38}
+.done .picks .mine{opacity:.75}
+.done .picks .yes{opacity:1;background:var(--truth);border-color:var(--truth);color:var(--truthink,#fff)}
+.read{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.read output{font:var(--hw,700) clamp(32px,3.4vw,50px)/1 var(--head)}
+.check{padding:14px 20px;min-height:48px;border:2px solid currentColor;border-radius:var(--r,0);font-weight:var(--bw,700)}
+.guess:not(.touched) .check{opacity:.4}
+.why{display:none;font-size:19px}
+.done .why{display:block}
+.done .check{display:none}
+
+.take{background:var(--band);color:var(--bandink);display:grid;gap:30px}
+.take p:first-child{font-size:var(--takesize,clamp(38px,6vw,100px));max-width:15em}
+.take p+p{font-size:clamp(19px,1.6vw,24px);max-width:36em}
+
+.how{padding-right:0}
+.how h2{margin-bottom:clamp(28px,4vw,56px)}
+.steps{list-style:none;padding:0;position:relative;display:grid;gap:4px;width:calc(38% - 30px);min-height:calc(56vw*.625);align-content:start;counter-reset:s}
+.steps li{counter-increment:s}
+.steps button{display:grid;grid-template-columns:2.2em 1fr;width:100%;padding:16px 0;opacity:.5;transition:opacity .2s}
+.steps button:hover{opacity:.8}
+.steps .on button{opacity:1}
+.steps button::before{content:counter(s);font:var(--hw,700) 30px/1.1 var(--head)}
+.steps h3{font-size:clamp(23px,2vw,32px);line-height:1.1}
+.steps p{grid-column:2;height:0;overflow:hidden;opacity:0;transition:opacity .3s}
+.steps .on p{height:auto;opacity:1;margin-top:8px}
+.steps figure{position:absolute;left:calc(100% + 40px);top:0;width:calc(61vw - 40px);aspect-ratio:16/10;overflow:hidden;border-radius:var(--pr,0) 0 0 var(--pr,0);border:var(--frame,0);border-right:0;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.steps .on figure{opacity:1;visibility:visible}
+
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
+.know h2{grid-column:1/-1}
+.know div{display:grid;gap:10px;align-content:start}
+.know svg{width:38px;height:38px}
+.know h3{font-size:25px}
+.end{min-height:76svh;background:var(--band);color:var(--bandink);display:grid;place-content:center;justify-items:center;text-align:center;gap:34px;padding-bottom:110px}
+.end h2{font-size:clamp(48px,9vw,150px);line-height:.94}
+.end .go{min-height:72px;font-size:25px}
+.end .more{font-size:17px}
+.float{box-shadow:0 0 0 3px var(--bg)!important;position:fixed;z-index:5;right:calc(18px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));min-height:52px;font-size:18px;opacity:0;visibility:hidden;translate:0 20px;transition:opacity .2s,visibility .2s,translate .5s var(--amogh-spring,ease),scale .5s var(--amogh-spring,ease)}
+.float.show{opacity:1;visibility:visible;translate:0}
+.wipe{position:fixed;inset:0;z-index:9;background:var(--door,var(--bg));clip-path:circle(0 at var(--x) var(--y));pointer-events:none;visibility:hidden}
+.leaving .wipe{visibility:visible;clip-path:circle(150vmax at var(--x) var(--y));transition:clip-path .42s cubic-bezier(.6,0,.8,.4)}
+
+@media (max-width:820px){
+  html{font-size:17px}
+  .hero{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:100svh;min-height:600px}
+  .hero .view{grid-row:1;margin:0;border-radius:0;border-width:0}
+  .hero .view img{object-position:var(--focusp,50% 0)}
+  .picks button{font-size:15px}
+  .hero .words{padding:22px 20px calc(82px + env(safe-area-inset-bottom));gap:14px;align-self:end;width:100%}
+  h1{font-size:var(--h1p)}
+  .line{font-size:19px;line-height:1.32}
+  .hero .go{width:100%;justify-content:center}
+  .facts{font-size:15px;gap:4px 16px}
+  .idea{grid-template-columns:1fr}
+  .idea .text p{font-size:18px}
+  .guess{margin-inline:-8px}
+  .how{padding-inline:0}
+  .how h2{padding-inline:20px}
+  .steps{width:auto;min-height:0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .steps::-webkit-scrollbar{display:none}
+  .steps li{flex:0 0 min(80vw,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
+  .steps figure{order:-1;position:static;width:100%;aspect-ratio:39/62;opacity:1;visibility:visible;border-radius:var(--pr,0);border:var(--frame,0)}
+  .steps figure.wide{aspect-ratio:39/62}
+  .steps button{opacity:1;padding:0;cursor:default;grid-template-columns:1.7em 1fr}
+  .steps p{height:auto;opacity:1;margin-top:6px}
+  .know{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.take .go,.end .go{background:#1c3a32;color:#f3f0e6}
+</style>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
 </head>
-<body class="intro">
-<canvas id="dust" aria-hidden="true"></canvas>
-<div id="view" aria-live="off"><div id="world"><svg id="edges" width="1" height="1"></svg></div></div>
-<div id="tooth" aria-hidden="true"></div>
-
-<main id="intro">
-  <h1><span>Say</span> <span>your name.</span></h1>
-  <div class="go">
-    <button id="begin" class="solid" data-touch data-solid>Start talking</button>
-    <button id="watch" data-touch data-solid>Watch a demo</button>
-  </div>
-  <p id="support" class="fine">The board draws what you say. English, Hindi, or both.</p>
-  <button id="past" class="link" hidden>Open a saved talk</button>
-</main>
-
-<header id="top">
-  <button id="home" title="Back to the start">LiveStage</button><span id="who"></span>
-  <span class="sp"></span>
-  <button id="lang" title="Listening language (L)"></button>
-  <button id="surface" title="Board or paper (B)"></button>
+<body>
+<header class="hero">
+<div class="words"><h1>LiveStage</h1><p class="line">Give your talk. A chalkboard behind you draws it while you speak, in English, Hindi or both.</p><a class="go " href="play.html" data-start><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg>Step up to the board</a><ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Uses your microphone</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Best in Chrome on a laptop</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 minute demo</li></ul></div>
+<a class="view" href="play.html" data-start tabindex="-1" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="start/hero-p.webp"><img src="start/hero.webp" alt="" fetchpriority="high" decoding="async"></picture></a>
 </header>
+<main>
+<section class="idea"><div class="text"><h2>Why do slides send people to sleep?</h2><p>Because the answer is already on the wall. People read ahead, then wait for you to catch up.</p><p>A teacher with chalk is different. The drawing arrives with the words, so everyone’s eyes move together.</p><p>LiveStage gives you that teacher’s hand. You talk to the room, and the board keeps up.</p></div>
+<div class="guess" data-truth="1" data-unit="" data-pre=""><h3>You slip up: “We started in six, no, I meant eight villages.” What does the board do?</h3><div class="picks"><button type="button"><svg viewBox="0 0 92 72" aria-hidden="true"><path d="M14 26h64M14 46h64"/></svg>Writes both</button><button type="button"><svg viewBox="0 0 92 72" aria-hidden="true"><path d="M12 48h28M8 48h36M54 46h28" /><path d="M10 40l32 16M42 40L10 56"/><path d="M56 32l8 8 16-20"/></svg>Crosses out six, writes eight</button><button type="button"><svg viewBox="0 0 92 72" aria-hidden="true"><path d="M68 22a26 26 0 1 0 4 22M70 10v14H56"/></svg>Starts again</button></div><p class="why" aria-live="polite">It strikes out the six and chalks an eight above it, the way you would. Try it.</p></div></section>
+<section class="take"><p>A good talk is drawn, not shown.</p><p>So there are no slides to make, no templates and no clicker. You prepare what you want to say. That’s all there ever was to prepare.</p></section>
+<section class="how"><h2>What you do</h2>
+<ol class="steps"><li class="on"><button type="button" aria-expanded="true"><h3>Say your name</h3><p>Press Start talking, allow the microphone and say who you are. Or press Watch a demo first.</p></button><figure><picture><source media="(max-width:820px)" srcset="start/1-p.webp"><img src="start/1.webp" alt="Say your name" loading="lazy" decoding="async"></picture></figure></li>
+<li><button type="button" aria-expanded="false"><h3>Just talk</h3><p>Numbers get circled. “First, then, finally” becomes steps. “Show me a picture of the Taj Mahal” brings a photo.</p></button><figure><picture><source media="(max-width:820px)" srcset="start/2-p.webp"><img src="start/2.webp" alt="Just talk" loading="lazy" decoding="async"></picture></figure></li>
+<li><button type="button" aria-expanded="false"><h3>Show the whole story</h3><p>Say it, and the board steps back to show everything you covered. It can also give the room a code for the notes.</p></button><figure><picture><source media="(max-width:820px)" srcset="start/3-p.webp"><img src="start/3.webp" alt="Show the whole story" loading="lazy" decoding="async"></picture></figure></li></ol></section>
+<section class="know"><h2>Good to know</h2><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><h3>It listens through your browser</h3><p>In Chrome, Google’s servers turn your speech into text. The drawing happens on your device.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.700v.1"/></svg><h3>It still makes mistakes</h3><p>About half of our test talks had at least one odd drawing. Say “no, not that” to undo it.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><h3>No microphone?</h3><p>Press Type and write what you’d say. In Firefox that’s the only way.</p></div></section>
+</main>
+<footer class="end"><h2>The board is clean.</h2><a class="go " href="play.html" data-start><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg>Step up to the board</a><a class="more" href="https://amogh-code.github.io/about/?livestage">How it was made, and its sources</a></footer>
+<a class="go float" href="play.html" data-start><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg>Start</a>
+<div class="wipe"></div>
+<script>
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, laptop = matchMedia('(min-width:821px)');
 
-<p id="cap" aria-live="off"></p>
+  // Start: the button's colour floods the screen, then the project opens.
+  const enter = (a, x, y) => {
+    document.body.style.setProperty('--x', x + 'px'); document.body.style.setProperty('--y', y + 'px');
+    document.body.classList.add('leaving'); setTimeout(() => { location.href = a.href; }, calm ? 0 : 380);
+  };
+  for (const a of $$('a[data-start]')) a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); const b = a.getBoundingClientRect(); enter(a, e.clientX || b.left + b.width / 2, e.clientY || b.top + b.height / 2);
+  });
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+  addEventListener('keydown', e => { if (e.key === 'Enter' && document.activeElement === document.body) $('.hero .go').click(); });
+  const warm = () => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'play.html'; document.head.append(l); };
+  const net = navigator.connection || {};
+  if (!document.body.dataset.heavy && !net.saveData) addEventListener('load', () => setTimeout(warm, 1200)); 
 
-<form id="type" hidden autocomplete="off"><input placeholder="Type what you would say, then press Enter" aria-label="Type what you would say" enterkeyhint="send" /></form>
+  const float = $('.float'), seen = new Set();
+  const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); float.classList.toggle('show', !seen.size); });
+  $$('.hero .go,.end .go').forEach(a => io.observe(a));
 
-<nav id="bar" aria-label="Controls">
-  <button id="mic" aria-pressed="false"><i></i><span>Start mic</span></button>
-  <button id="typeb" title="Type instead of speaking (/)">Type</button>
-  <button id="story" title="See everything drawn so far (up arrow)">Whole story</button>
-  <button id="keep" title="Save, share, or open a saved talk (S)">Save</button>
-  <button id="help" title="What you can say (?)">What to say</button>
-</nav>
+  // Steps: point at one on a laptop, swipe on a phone.
+  const steps = $$('.steps li'), show = li => steps.forEach(s => { s.classList.toggle('on', s === li); $('button', s).setAttribute('aria-expanded', s === li); });
+  steps.forEach((li, i) => {
+    const b = $('button', li);
+    b.addEventListener('click', () => { if (laptop.matches) show(li); else li.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); });
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && laptop.matches) show(li); });
+    b.addEventListener('keydown', e => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && steps[i + n]) { e.preventDefault(); $('button', steps[i + n]).focus(); show(steps[i + n]); } });
+  });
 
-<div id="turn" hidden>
-  <now-you-know>
-    <p>No AI drew that. Plain rules did.</p>
-    <p>It follows Hindi and English in one breath.</p>
-    <p>You can give a talk without making a single slide.</p>
-  </now-you-know>
-  <div class="go"><button class="solid" data-touch>Your turn, start talking</button><button class="link" data-touch>Play it again</button></div>
-</div>
-<div id="scenes" hidden></div>
-<div id="bleed"><img alt="" /><div class="t"></div></div>
-<figure id="qr" hidden><img alt="QR code that opens these notes on a phone" /><figcaption>Scan for the notes</figcaption></figure>
-<aside id="sheet" hidden aria-label="Panel"><button class="shut link" aria-label="Close panel">Close</button><div class="in"></div></aside>
-<div id="drop" hidden>Drop photos to use them by name</div>
-<div id="toast" role="status" hidden></div>
-<noscript>LiveStage needs JavaScript to listen and draw.</noscript>
-<script src="https://amogh-code.github.io/signature.js" defer></script>
-<script type="module" src="stage/app.js"></script>
+  // Guess first.
+  const g = $('.guess'); if (!g) return;
+  const range = $('input', g), out = $('output', g), cells = $$('.dots i', g), mine = $('.mine b', g), truth = +g.dataset.truth, unit = g.dataset.unit || '', done = () => g.classList.contains('done');
+  const say = v => (g.dataset.pre || '') + (+v).toLocaleString('en-IN') + unit;
+  if (range) {
+    const top = +range.max;
+    const draw = () => { const v = +range.value; out.textContent = say(v); cells.forEach((c, i) => c.classList.toggle('me', i < Math.round(v / top * cells.length))); if (mine) mine.parentNode.style.setProperty('--v', v / top * 100); };
+    range.addEventListener('input', () => { g.classList.add('touched'); draw(); }); draw();
+    $('.check', g).addEventListener('click', () => {
+      if (!g.classList.contains('touched')) return range.focus();
+      g.classList.add('done'); range.disabled = true;
+      const n = Math.round(truth / top * cells.length), pace = Math.min(18, 900 / Math.max(1, n));
+      cells.slice(0, n).forEach((c, i) => calm ? c.classList.add('yes') : setTimeout(() => c.classList.add('yes'), i * pace));
+      const from = +range.value, t0 = performance.now(), tick = t => { const k = calm ? 1 : Math.min(1, (t - t0) / 900), v = from + (truth - from) * (1 - (1 - k) ** 3); out.textContent = say(k < 1 ? Math.round(v) : truth); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  } else $$('.picks button', g).forEach((b, i) => b.addEventListener('click', () => {
+    if (done()) return; b.classList.add('mine'); $$('.picks button', g)[truth].classList.add('yes'); g.classList.add('done');
+  }));
+})();
+</script>
 </body>
 </html>
