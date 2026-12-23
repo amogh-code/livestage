@@ -27,6 +27,7 @@ h1 span { display: block; animation: line .55s cubic-bezier(.3, .1, .3, 1) both;
 /* running header */
 #top { position: fixed; left: 0; right: 0; top: 0; display: flex; align-items: baseline; gap: 18px; padding: 18px 28px; font-size: 16px; color: var(--soft); transition: opacity .5s; pointer-events: none; z-index: 2; } #top > * { pointer-events: auto; }
 #top .sp { flex: 1; } #top button:hover { color: var(--ink); } #home { font: 700 23px/1 var(--hand); color: var(--ink); }
+#by { white-space: nowrap; }
 #who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .intro #who, .intro #lang { display: none; }
 
 #cap { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); margin: 0; width: min(76vw, 1000px); text-align: center; font-size: 22px; line-height: 1.35; color: var(--soft); max-height: 2.7em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -38,7 +39,7 @@ h1 span { display: block; animation: line .55s cubic-bezier(.3, .1, .3, 1) both;
 #mic { display: flex; align-items: center; gap: 10px; font-weight: 600; } #mic i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--soft); }
 #mic[aria-pressed=true] i { background: var(--fix); box-shadow: none; animation: beat 1.6s ease-in-out infinite; } @keyframes beat { 50% { opacity: .35; } }
 .intro #bar, .intro #turn { display: none; }
-.quiet #bar, .quiet #top { opacity: 0; } .quiet { cursor: none; }
+#top > * { transition: opacity .5s; } .quiet #bar, .quiet #top > :not(#home, #by) { opacity: 0; } .quiet { cursor: none; }
 
 #type { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); width: min(80vw, 860px); margin: 0; }
 #type input { width: 100%; font: 400 22px/1.3 var(--sans); color: var(--ink); background: var(--board); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 10px 2px; outline: none; } #type input::placeholder { color: var(--soft); opacity: 1; }
@@ -70,7 +71,7 @@ noscript { position: fixed; left: 6vw; bottom: 20px; }
   .intro #cap { left: 0; width: 100%; bottom: 14px; font-size: 16px; max-height: 1.35em; }
 }
 @media (max-width: 759px) {
-  #top { padding: 14px 18px; gap: 14px; } #bar { gap: 0; left: 0; right: 0; bottom: 8px; transform: none; justify-content: space-between; padding: 0 14px; font-size: 15px; } #bar button { padding: 11px 3px 9px; } #mic { gap: 7px; }
+  #intro { top: 82px; } .quiet #top { opacity: 0; } #top { padding: 14px 18px; gap: 14px; } #by { position: absolute; left: 18px; top: 38px; font-size: 14px; } #bar { gap: 0; left: 0; right: 0; bottom: 8px; transform: none; justify-content: space-between; padding: 0 14px; font-size: 15px; } #bar button { padding: 11px 3px 9px; } #mic { gap: 7px; }
   #cap { width: calc(100% - 36px); font-size: 18px; bottom: 62px; } #type { width: calc(100% - 36px); bottom: 58px; } #type input { font-size: 18px; } .typing #cap { bottom: 116px; }
   #turn { flex-direction: column; gap: 10px; bottom: 60px; background: var(--board); width: 100%; padding: 8px 0; } #qr { right: 0; left: 0; margin: auto; bottom: 90px; } #scenes { padding: 64px 22px 90px; }
 }

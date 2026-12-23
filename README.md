@@ -1,5 +1,7 @@
 # LiveStage
 
+Built by Amogh Sai Krishnan.
+
 **Talk, and the board draws it.** Open it: https://amogh-code.github.io/livestage/
 
 LiveStage listens while you present and draws your talk behind you in chalk: headlines, circled numbers, numbered steps, timelines, small diagrams, doodles, and any photo you ask for. It follows English, Hindi and Hinglish, and there is no AI model and no server behind it. The drawing decisions are plain rules that run in the page.

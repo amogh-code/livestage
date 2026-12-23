@@ -75,7 +75,7 @@ export async function picture(title) {
   }));
   const surface = document.documentElement.dataset.surface;
   const xml = new XMLSerializer().serializeToString(w);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-surface="${surface}" width="${W * k}" height="${H * k}" viewBox="0 0 ${W} ${H}"><style>${esc(await styles())}</style><rect width="100%" height="100%" style="fill:var(--board)"/><foreignObject width="${W}" height="${H}">${xml}</foreignObject></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-surface="${surface}" width="${W * k}" height="${H * k}" viewBox="0 0 ${W} ${H}"><style>${esc(await styles())}</style><rect width="100%" height="100%" style="fill:var(--board)"/><foreignObject width="${W}" height="${H}">${xml}</foreignObject><text x="${W - 24}" y="${H - 22}" text-anchor="end" style="font:400 16px Mukta,sans-serif;fill:var(--soft)">LiveStage. Built by Amogh Sai Krishnan</text></svg>`;
   const img = new Image(); const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = src; });
   await new Promise((ok) => setTimeout(ok, 250));          // embedded fonts and photos settle a beat after load

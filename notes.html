@@ -11,7 +11,7 @@
 <style>
 :root { --board: #1c3a32; --ink: #f3f0e6; --soft: #a5bdb1; --c: #ffd45e; --hand: 'Kalam', cursive; --sans: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; }
 * { box-sizing: border-box; } body { margin: 0; background: var(--board); color: var(--ink); font: 400 19px/1.45 var(--sans); -webkit-text-size-adjust: 100%; }
-main { max-width: 680px; margin: 0 auto; padding: 34px 22px 120px; } h1 { font: 700 clamp(38px, 11vw, 60px)/1.02 var(--hand); margin: 0 0 8px; overflow-wrap: anywhere; } .when { color: var(--soft); margin: 0 0 30px; }
+main { max-width: 680px; margin: 0 auto; padding: 34px 22px 30px; } footer { max-width: 680px; margin: 0 auto; padding: 0 22px 120px; color: var(--soft); font-size: 16px; } h1 { font: 700 clamp(38px, 11vw, 60px)/1.02 var(--hand); margin: 0 0 8px; overflow-wrap: anywhere; } .when { color: var(--soft); margin: 0 0 30px; }
 h2 { font: 700 30px/1.15 var(--hand); color: var(--c); margin: 38px 0 8px; } h2 small { font: 400 19px var(--sans); color: var(--soft); display: block; }
 ul { list-style: none; margin: 0; padding: 0; } li { padding: 11px 0 9px; border-bottom: 1px solid rgba(165, 189, 177, .3); } li.big { font: 700 25px/1.25 var(--hand); } li.said { font: 400 23px/1.3 var(--hand); } li ul { margin: 6px 0 0 18px; } li li { border: 0; padding: 3px 0; color: var(--ink); font: 400 18px/1.4 var(--sans); }
 nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--board); border-top: 1px solid rgba(165, 189, 177, .3); }
@@ -21,6 +21,7 @@ button, nav a { font: 600 17px var(--sans); color: var(--ink); background: none;
 </head>
 <body>
 <main id="out"><h1>Opening the notes</h1></main>
+<footer>Built by Amogh Sai Krishnan</footer>
 <nav hidden><button id="save">Save as text</button><button id="send" hidden>Share</button><a href="./">Try LiveStage</a></nav>
 <script type="module">
 const out = document.querySelector('#out'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
