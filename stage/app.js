@@ -32,15 +32,15 @@ function paintTooth() {
 }
 function setSurface(s) {
   root.dataset.surface = s; remember('surface', s); $('#surface').textContent = s === 'board' ? 'Paper' : 'Board';
-  document.querySelector('meta[name=theme-color]').content = s === 'board' ? '#1c3a32' : '#f7f3ea'; paintDust(); paintTooth();
+  document.querySelector('meta[name=theme-color]').content = s === 'board' ? '#1c3a32' : '#f7f3ea'; paintDust(); paintTooth(); window.Amogh?.refresh();
 }
 let dustT = 0; addEventListener('resize', () => { clearTimeout(dustT); dustT = setTimeout(paintDust, 200); });
 
 /* ---------- where the drawing may go: beside the opening words, or the whole screen ---------- */
 setRegion(() => {
   const W = innerWidth, H = innerHeight, small = W < 760;
-  if (body.classList.contains('intro')) { if (W >= 900) return { x: W * 0.47, y: 60, w: W * 0.5, h: H - 190 }; const top = $('#intro').getBoundingClientRect().bottom + 6; return { x: 0, y: top, w: W, h: Math.max(150, H - top - 50) }; }
-  return { x: 0, y: 48, w: W - (W >= 1100 && !sheet.hidden ? 430 : 0), h: H - (small ? (turnEl.hidden ? 178 : 250) : 176) };
+  if (body.classList.contains('intro')) { if (W >= 900) return { x: W * 0.47, y: 60, w: W * 0.5, h: H - 190 }; const top = $('#intro').getBoundingClientRect().bottom + 6; return { x: 0, y: top, w: W, h: Math.max(150, H - top - 100) }; }
+  return { x: 0, y: 48, w: W - (W >= 1100 && !sheet.hidden ? 430 : 0), h: H - (turnEl.hidden ? (small ? 178 : 176) : turnEl.offsetHeight + (small ? 48 : 130)) };
 });
 
 /* ---------- small talk ---------- */
@@ -158,6 +158,30 @@ async function attract() {
 
 /* ---------- opening screen ---------- */
 function enter() { if (!body.classList.contains('intro')) return; stopDemo(); body.classList.replace('intro', 'live'); aimSoon(); idle(); }
+/* ---------- weight: pull anything on the board and it swings back. On the opening screen, tapping the board starts you off ---------- */
+const view = $('#view'); let tug = null;
+function swing(el, x, y) {
+  const heavy = Math.min(1, (el.offsetWidth * el.offsetHeight) / 260000), feel = { stiffness: 210 - heavy * 110, damping: 13 }, at = { x, y };
+  const put = () => { el.style.translate = Math.abs(at.x) + Math.abs(at.y) < 0.2 ? '' : `${at.x}px ${at.y}px`; };
+  if (!window.Amogh) { el.style.translate = ''; return null; }
+  return ['x', 'y'].map((k) => Amogh.spring({ from: at[k], to: 0, ...feel, onUpdate: (v) => { at[k] = v; put(); } }));
+}
+view.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest?.('.n'); tug = { el, x: e.clientX, y: e.clientY, far: 0 }; if (!el) return;
+  view.setPointerCapture(e.pointerId); el.swing?.forEach((s) => s.stop()); el.style.translate = ''; tug.k = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1; tug.springs = swing(el, 0, 0);
+});
+view.addEventListener('pointermove', (e) => {
+  if (!tug) return; const dx = e.clientX - tug.x, dy = e.clientY - tug.y, d = Math.hypot(dx, dy); tug.far = Math.max(tug.far, d);
+  const give = d ? (Math.tanh(d / 160) * 120) / d / (tug.k || 1) : 0; tug.springs?.[0].to(dx * give); tug.springs?.[1].to(dy * give);
+});
+const letGo = (e) => { if (!tug) return; const t = tug; tug = null; t.springs?.forEach((s) => s.to(0)); if (t.el) t.el.swing = t.springs; if (e.type === 'pointerup' && t.far < 6 && body.classList.contains('intro')) begin(); };
+view.addEventListener('pointerup', letGo); view.addEventListener('pointercancel', letGo);
+addEventListener('amogh:hit', (e) => { const el = e.target.closest?.('.n'); if (!el) return; const b = el.getBoundingClientRect(), a = Math.atan2(b.top + b.height / 2 - e.detail.y, b.left + b.width / 2 - e.detail.x), f = Math.min(26, e.detail.speed / 45); el.swing?.forEach((s) => s.stop()); el.swing = swing(el, Math.cos(a) * f, Math.sin(a) * f); });
+
+/* on a phone the name would sit under the controls, so during a talk only the dot stays */
+const corner = () => window.Amogh?.tuck(innerWidth < 760 && !body.classList.contains('intro') && turnEl.hidden);
+new MutationObserver(corner).observe(body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(corner).observe(turnEl, { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', corner); addEventListener('load', corner);
+
 function aimSoon() { layout(); hud(); }
 function begin() { enter(); stopDemo(); body.classList.remove('demo'); turnEl.hidden = true; clearBoard(); talkId = newId(); if (!q.has('nomic')) startMic(); }
 $('#begin').onclick = begin; $('#watch').onclick = demo;

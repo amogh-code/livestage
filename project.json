@@ -2,16 +2,39 @@
   "title": "LiveStage",
   "words": "Living chalkboard",
   "what": [
-    "LiveStage listens while you present and draws your talk behind you in chalk: headlines, circled numbers, numbered steps, timelines, small diagrams, doodles, and any photo you ask for.",
-    "It is for anyone who has to present and does not want to make slides first. It follows English, Hindi and a mix of both, and it decides what to draw with plain rules in the page, with no language model and no server."
+    "LiveStage draws your talk in chalk while you speak.",
+    "Headlines, circled numbers, steps, timelines, diagrams and any photo you ask for appear behind you. It is for anyone who has to present and does not want to make slides first.",
+    "It follows English, Hindi and a mix of both. Plain rules in the page decide what to draw, with no language model and no server."
+  ],
+  "pictures": [
+    {
+      "src": "shots/board.jpg",
+      "say": "Forty seconds of talking"
+    },
+    {
+      "src": "shots/photo.jpg",
+      "say": "Ask, and it fills the wall"
+    },
+    {
+      "src": "shots/fix.jpg",
+      "say": "Slips get struck out"
+    },
+    {
+      "src": "shots/paper.jpg",
+      "say": "The same talk on paper"
+    },
+    {
+      "src": "shots/phone.jpg",
+      "say": "Notes on every phone"
+    }
   ],
   "use": [
-    "Open the link in Chrome and press Watch a demo to see a short pitch being drawn.",
-    "Press Start talking and allow the microphone. Say your name and what you are building.",
-    "Talk normally. Give a number, list some steps, or say \"from 10 to 500 customers\" to get bars.",
-    "Ask for a photo: \"show me a picture of the Taj Mahal\" or \"चाय की फोटो दिखाओ\". Drop in your own photos to use them by file name.",
-    "Correct yourself out loud: \"in six, no, I meant eight villages\" strikes out the slip. \"No, not that\" removes the last drawing.",
-    "Say \"show the QR code\" so the audience can take the notes with them, or press Save to keep the board as a picture."
+    "Press Watch a demo.",
+    "Tap the board and say your name. Chrome will ask for the microphone.",
+    "Give a number. \"From 10 to 500 customers\" becomes bars.",
+    "Ask for a photo. \"Show me a picture of the Taj Mahal\" and \"चाय की फोटो दिखाओ\" both work.",
+    "Correct yourself. \"In six, no, I meant eight villages\" strikes out the slip.",
+    "Say \"show the QR code\". The audience takes the notes home."
   ],
   "built": [
     "The browser turns speech into text. An engine written for this project then sorts each sentence into a headline, a number, a point, a diagram, a photo request, a command or a correction, and cuts it to the few words worth showing.",
@@ -21,24 +44,65 @@
     "The QR code has no server behind it. The notes are compressed and packed into the link itself, so the phone that scans it already has them."
   ],
   "stack": [
-    { "name": "JavaScript modules", "why": "the whole app, with no framework and no build step" },
-    { "name": "Web Speech API", "why": "turns the speaker's voice into text and reads the demo aloud" },
-    { "name": "SVG and Rough.js", "why": "draw the chalk lines, circles, bars and diagrams" },
-    { "name": "Quick, Draw! and Lucide", "why": "supply the doodles" },
-    { "name": "IndexedDB", "why": "keeps talks and your own photos in your browser" },
-    { "name": "Compression Streams API", "why": "shrinks the notes until they fit inside a QR code" },
-    { "name": "Wikipedia, Wikimedia Commons and Openverse", "why": "supply photos that can be reused with credit" },
-    { "name": "GitHub Pages", "why": "hosts it for free over HTTPS, which the microphone requires" }
+    {
+      "name": "JavaScript modules",
+      "why": "the whole app, with no framework and no build step"
+    },
+    {
+      "name": "Web Speech API",
+      "why": "turns the speaker's voice into text and reads the demo aloud"
+    },
+    {
+      "name": "SVG and Rough.js",
+      "why": "draw the chalk lines, circles, bars and diagrams"
+    },
+    {
+      "name": "Quick, Draw! and Lucide",
+      "why": "supply the doodles"
+    },
+    {
+      "name": "IndexedDB",
+      "why": "keeps talks and your own photos in your browser"
+    },
+    {
+      "name": "Compression Streams API",
+      "why": "shrinks the notes until they fit inside a QR code"
+    },
+    {
+      "name": "Wikipedia, Wikimedia Commons and Openverse",
+      "why": "supply photos that can be reused with credit"
+    },
+    {
+      "name": "GitHub Pages",
+      "why": "hosts it for free over HTTPS, which the microphone requires"
+    }
   ],
   "research": [
-    { "text": "Speech recognition differs by browser, and Chrome sends the audio to a server to recognise it. So the page says when a browser can't listen and opens typing in its place.", "source": "MDN Web Docs, SpeechRecognition", "url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition" },
-    { "text": "People's quick drawings of everyday things are recognisable from a few strokes, so the doodles come from real ones and are redrawn stroke by stroke.", "source": "Google Creative Lab, The Quick, Draw! Dataset", "url": "https://github.com/googlecreativelab/quickdraw-dataset" },
-    { "text": "The rules were tested against 30 sample pitches and 1,800 ways of phrasing a command in English, Hindi and Hinglish. Those tests are why it waits for a diagram to make sense before drawing it.", "source": "LiveStage test suite", "url": "https://github.com/amogh-code/livestage/tree/main/tests" }
+    {
+      "text": "Speech recognition differs by browser, and Chrome sends the audio to a server to recognise it. So the page says when a browser can't listen and opens typing in its place.",
+      "source": "MDN Web Docs, SpeechRecognition",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition"
+    },
+    {
+      "text": "People's quick drawings of everyday things are recognisable from a few strokes, so the doodles come from real ones and are redrawn stroke by stroke.",
+      "source": "Google Creative Lab, The Quick, Draw! Dataset",
+      "url": "https://github.com/googlecreativelab/quickdraw-dataset"
+    },
+    {
+      "text": "The rules were tested against 30 sample pitches and 1,800 ways of phrasing a command in English, Hindi and Hinglish. Those tests are why it waits for a diagram to make sense before drawing it.",
+      "source": "LiveStage test suite",
+      "url": "https://github.com/amogh-code/livestage/tree/main/tests"
+    }
   ],
   "limits": [
     "In the latest test, 14 of 30 sample pitches still had at least one drawing mistake.",
     "The online version has not yet been tested with a real voice, on a real phone or in Safari.",
     "Firefox can't listen, so there you type.",
     "Saved talks stay in the browser they were made in. The QR notes are a snapshot and do not update."
+  ],
+  "know": [
+    "No AI drew that. Plain rules did.",
+    "It follows Hindi and English in one breath.",
+    "You can give a talk without making a single slide."
   ]
 }

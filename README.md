@@ -1,5 +1,7 @@
 # LiveStage
 
+![A talk drawn in chalk](shots/board.jpg)
+
 Built by Amogh Sai Krishnan. More: [All my cool projects](https://amogh-code.github.io/).
 
 **Talk, and the board draws it.** Open it: https://amogh-code.github.io/livestage/

@@ -24,18 +24,17 @@
 <div id="tooth" aria-hidden="true"></div>
 
 <main id="intro">
-  <h1><span>Talk, and</span> <span>the board</span> <span>draws it.</span></h1>
-  <p>LiveStage listens while you present and draws your talk behind you: the headlines, the numbers, the steps, and any photo you ask for. English, Hindi, or both at once.</p>
+  <h1><span>Say</span> <span>your name.</span></h1>
   <div class="go">
-    <button id="begin" class="solid">Start talking</button>
-    <button id="watch">Watch a demo</button>
+    <button id="begin" class="solid" data-touch data-solid>Start talking</button>
+    <button id="watch" data-touch data-solid>Watch a demo</button>
   </div>
-  <p id="support" class="fine">Free, with nothing to install. Your browser will ask to use the microphone.</p>
+  <p id="support" class="fine">The board draws what you say. English, Hindi, or both.</p>
   <button id="past" class="link" hidden>Open a saved talk</button>
 </main>
 
 <header id="top">
-  <button id="home" title="Back to the start">LiveStage</button><span id="by">Built by Amogh Sai Krishnan</span><a id="all" href="https://amogh-code.github.io/">All my cool projects</a><span id="who"></span>
+  <button id="home" title="Back to the start">LiveStage</button><span id="who"></span>
   <span class="sp"></span>
   <button id="lang" title="Listening language (L)"></button>
   <button id="surface" title="Board or paper (B)"></button>
@@ -53,7 +52,14 @@
   <button id="help" title="What you can say (?)">What to say</button>
 </nav>
 
-<div id="turn" hidden><p>That was drawn from speech alone.</p><button class="solid">Your turn, start talking</button><button class="link">Play it again</button></div>
+<div id="turn" hidden>
+  <now-you-know>
+    <p>No AI drew that. Plain rules did.</p>
+    <p>It follows Hindi and English in one breath.</p>
+    <p>You can give a talk without making a single slide.</p>
+  </now-you-know>
+  <div class="go"><button class="solid" data-touch>Your turn, start talking</button><button class="link" data-touch>Play it again</button></div>
+</div>
 <div id="scenes" hidden></div>
 <div id="bleed"><img alt="" /><div class="t"></div></div>
 <figure id="qr" hidden><img alt="QR code that opens these notes on a phone" /><figcaption>Scan for the notes</figcaption></figure>
@@ -61,6 +67,7 @@
 <div id="drop" hidden>Drop photos to use them by name</div>
 <div id="toast" role="status" hidden></div>
 <noscript>LiveStage needs JavaScript to listen and draw.</noscript>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
 <script type="module" src="stage/app.js"></script>
 </body>
 </html>

@@ -64,7 +64,7 @@ function tree() {
   const s = engine.scene; if (!s) return { root: null, list: [] };
   const titleMo = s.moments.find((m) => m.kind === 'title');
   const name = s.name || s.project || '';
-  const root = { id: `root-${s.id}`, kind: 'root', text: name || (s.moments.length ? 'This talk' : 'Say your name'), sub: s.name && s.project ? s.project : '', empty: !name, fix: titleMo?.fix, kids: [] };
+  const root = { id: `root-${s.id}`, kind: 'root', text: name || (s.moments.length ? 'This talk' : document.body.classList.contains('intro') ? 'here' : 'Say your name'), sub: s.name && s.project ? s.project : '', empty: !name, fix: titleMo?.fix, kids: [] };
   const list = [root]; let topic = null, active = 0, ci = 0;
   for (const mo of s.moments) {
     if (mo.kind === 'title') continue;
@@ -108,7 +108,7 @@ function body(n) {
 function upsert(n) {
   let v = N.get(n.id);
   if (!v) {
-    const el = document.createElement('div'); el.innerHTML = '<div class="in"></div>'; world.append(el);
+    const el = document.createElement('div'); el.innerHTML = '<div class="in"></div>'; el.dataset.solid = ''; world.append(el);
     const p = n.parent && N.get(n.parent.id);
     v = { el, x: p ? p.x : 0, y: p ? p.y : 0, vx: 0, vy: 0, tx: 0, ty: 0, w: 0, h: 0, sig: '', born: performance.now() };
     N.set(n.id, v);
